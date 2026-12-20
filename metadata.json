@@ -1,0 +1,6 @@
+{
+  "name": "Narayana CO Selection Test",
+  "description": "Narayana CO Selection Test — mobile-first exam application with proctored timers, forward-only navigation, auto-submit protection, and Google Sheets sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    color: #0f172a;
+    background-color: #f4f7fa;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Soft cool frosted-glass ambient canvas */
+.frosted-canvas {
+  background-color: #f4f7fa;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(219, 234, 254, 0.72) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(226, 232, 240, 0.75) 0px, transparent 48%),
+    radial-gradient(at 50% 96%, rgba(224, 242, 254, 0.55) 0px, transparent 54%);
+  background-attachment: fixed;
+}
+
+/* Primary frosted glass surface */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.07);
+}
+
+/* Sticky frosted chrome bar */
+.glass-bar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(203, 213, 225, 0.65);
+}
+
+/* Prevent accidental selection or callout menus during active exam */
+.exam-locked-surface {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Safe area padding helper for bottom sticky controls */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Crisp textbook KaTeX rendering */
+.math-content {
+  line-height: 1.8;
+  word-break: break-word;
+}
+
+.math-content .katex {
+  font-size: 1.06em;
+  line-height: 1.25;
+  text-rendering: auto;
+}
+
+.math-content .katex-display {
+  margin: 0.65em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+/* Make stacked fractions sit cleanly inside option buttons and tight rows */
+.math-content-compact {
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.math-content-compact .katex {
+  font-size: 1.02em;
+}
+
+.math-content-compact .katex-display {
+  margin: 0.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Ensure inline scrollable math formulas don't blow out narrow mobile cards */
+.math-inline-wrap {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding: 0.08em 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
